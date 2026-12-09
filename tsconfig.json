@@ -29,6 +29,7 @@
     "skipLibCheck": true,
     "sourceMap": false,
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "strictPropertyInitialization": false,
     "stripInternal": true,
     "useDefineForClassFields": true,

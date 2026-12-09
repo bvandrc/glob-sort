@@ -80,9 +80,9 @@
     "@vitest/expect": "^5",
     "es-toolkit": "^1",
     "memfs": "^4",
-    "ts-extras": "^2",
+    "ts-extras": "^3",
     "tsdown": "^0.23",
-    "type-fest": "^5",
+    "type-fest": "^6",
     "typescript": "^7",
     "vitest": "^5"
   }
