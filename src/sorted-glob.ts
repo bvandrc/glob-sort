@@ -23,13 +23,13 @@ function sortPaths(
   matches: string[],
   sortOrder: SortedGlobOptions['sortOrder'] = []
 ): string[] {
-  // returns numeric prefix of the top-level folder for a given path, or null
+  /** The segment's numeric prefix, or null where it has none. */
   const getNumberPrefix = (filePath: string) => {
     const folderNumMatch = filePath.match(NUM_PREFIX)?.[0]
     return folderNumMatch ? Number.parseInt(folderNumMatch, 10) : null
   }
 
-  // returns comparison value of prefix number (if present)
+  /** Orders numbered segments by their prefix's value, ahead of unnumbered ones. */
   const compareByNumberPrefix = (a: string, b: string): number => {
     const numA = getNumberPrefix(a)
     const numB = getNumberPrefix(b)
@@ -45,13 +45,13 @@ function sortPaths(
     return numA - numB
   }
 
-  // checks a match in the sortOrder array
+  /** Whether one `sortOrder` rule matches the segment. */
   const checkMatch = (match: string | RegExp, str: string) =>
     match instanceof RegExp
       ? match.test(str)
       : str.toLowerCase().includes(match.toLowerCase())
 
-  // returns comparison value sorted by passed sortOrder
+  /** Orders a segment the earliest rule matches ahead of one it doesn't. */
   const compareBySortOrder = (a: string, b: string) => {
     for (const sortOrderMatcher of sortOrder) {
       const aMatch = checkMatch(sortOrderMatcher, a)
@@ -82,7 +82,7 @@ function sortPaths(
           compareByNumberPrefix(aPart, bPart) ||
           // 2) Custom sort order (regex/string)
           compareBySortOrder(aPart, bPart) ||
-          // 3️) Lastly, just sort alphabetical
+          // 3) Lastly, just sort alphabetical
           aPart.localeCompare(bPart)
 
         if (overallComparison) {
@@ -94,9 +94,7 @@ function sortPaths(
     })
 }
 
-/**
- * Asynchronously get glob matches and sort them
- */
+/** Globs the pattern and returns its matches in sorted order. */
 export async function sortedGlob(
   pattern: string | readonly string[],
   { sortOrder = [], ...globOptions }: SortedGlobOptions = {}
@@ -105,9 +103,7 @@ export async function sortedGlob(
   return sortPaths(matches, sortOrder)
 }
 
-/**
- * Synchronously get glob matches and sort them
- */
+/** Globs the pattern synchronously and returns its matches in sorted order. */
 export function sortedGlobSync(
   pattern: string | readonly string[],
   { sortOrder = [], ...globOptions }: SortedGlobOptions = {}
